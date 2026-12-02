@@ -1,0 +1,1 @@
+ALTER TABLE custom_fields MODIFY field_type ENUM('text','textarea','number','decimal','date','datetime','checkbox','single_select','multi_select','radio','user_picker','multi_user_picker','url','email','phone','labels') NOT NULL;

@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+# Deny direct reads of source and private storage even if uploaded names are guessed.
+RewriteRule ^(?:storage|config|database|app)/ - [F,L]
+# Serve packaged assets when Apache allows per-directory rewrite rules.
+RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
